@@ -636,6 +636,13 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   .reveal{opacity:1;transform:none}
   html.js .a-rise{opacity:1}
 }
+
+.hero-frame{position:relative}
+.hero-frame img{transition:opacity .9s ease}
+.hero-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+.hero-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.55);box-shadow:0 1px 6px rgba(0,0,0,.35);cursor:pointer;transition:all .35s ease}
+.hero-dots button.on{width:24px;background:#fff}
+@media (prefers-reduced-motion:reduce){.hero-frame img{transition:none}}
 </style>
 </head>
 <body>
@@ -677,7 +684,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span data-zh="LINE 預約拍攝" data-en="Book via LINE">LINE 預約拍攝</span></a>
         <a class="btn btn-glass glass" href="#works">
-          <span data-zh="看作品分類" data-en="View Works">看作品分類</span></a>
+          <span data-zh="探索作品" data-en="Explore Works">探索作品</span></a>
       </div>
       <div class="meta">
         <span class="glass" data-zh="板橋 / 台北 / 新北為主" data-en="Based in Banqiao · Taipei · New Taipei">板橋 / 台北 / 新北為主</span>
@@ -972,7 +979,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.01" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.01">© 火鍋攝影工作室 版權所有 · v1.01</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.02" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.02">© 火鍋攝影工作室 版權所有 · v1.02</span>
   </footer>
 </main>
 
@@ -1405,6 +1412,30 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   var panel=document.getElementById('aboutPanel');
   if(panel){ io.observe(panel); }
+})();
+</script>
+
+<script>
+(function(){
+ var img=document.getElementById('heroImg'); if(!img) return;
+ var frame=img.parentElement;
+ var tagB=document.querySelector('.hero-tag b'), tagP=document.querySelector('.hero-tag p');
+ var heroSrc=img.src;
+ var slides=[{src:heroSrc,t:'神像之前',d:'冠飾、繡袍與閉目的莊嚴，都是快門想留住的瞬間。'}];
+ var feat=[[122,'人 海 朝 拜','Dg0BXCyScym'],[114,'靈安聖駕・紙花飛舞','Dgfd71whP21'],[76,'金 頂 耀 天','DekDIs2BOqH'],[61,'步 履 之 間','DcO-MNjTnQT'],[60,'走 進 木 柵','DcOClr1vU7C'],[59,'轎 行 之 間','DcN4Q4Tv7-X']];
+ feat.forEach(function(f){ if(window.IMG&&IMG[f[2]]) slides.push({src:IMG[f[2]],t:'#'+f[0]+' '+f[1],d:'精選作品集 · 點作品集看更多'}); });
+ if(slides.length<2) return;
+ var dots=document.createElement('div'); dots.className='hero-dots';
+ slides.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','主視覺 '+(i+1));b.onclick=function(){go(i);restart();};dots.appendChild(b);});
+ frame.appendChild(dots);
+ var cur=0,timer=null;
+ function paint(){Array.prototype.forEach.call(dots.children,function(b,i){b.className=i===cur?'on':'';});}
+ function go(i){cur=i;img.style.opacity=0;setTimeout(function(){img.src=slides[cur].src;img.onload=function(){img.style.opacity=1;};setTimeout(function(){img.style.opacity=1;},350);if(tagB)tagB.textContent=slides[cur].t;if(tagP)tagP.textContent=slides[cur].d;paint();},450);}
+ function restart(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%slides.length);},4200);}
+ paint();
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+ frame.addEventListener('mouseenter',function(){clearInterval(timer);});
+ frame.addEventListener('mouseleave',restart);
 })();
 </script>
 </body>
