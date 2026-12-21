@@ -290,6 +290,7 @@ h2{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-size:clamp(38px,5vw,5
   background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
   border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(17,17,17,.14)}
 .work-body{padding:10px 5px 5px;display:flex;flex-direction:column;gap:6px;flex:1}
+.yu-note{display:block;margin-top:4px;font-size:12px;font-weight:700;opacity:.65;text-decoration:underline;text-underline-offset:3px}
 .work-title{font-size:13px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .works-more{display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 0 14px}
@@ -996,7 +997,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.06" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.06">© 火鍋攝影工作室 版權所有 · v1.06</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.07" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.07">© 火鍋攝影工作室 版權所有 · v1.07</span>
   </footer>
 </main>
 
@@ -1309,6 +1310,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   function workCard(w,i){
     var ui=WORK_UI[currentLang];
     var url='https://www.instagram.com/'+(w[5]?'reel':'p')+'/'+w[4]+'/';
+    var yuNote=['DgMTOUDGBG4','Df5yoPKGOjY','Df2GY2rmFZ9','DeIq1NmGFVY','DcGgtbemJjs','DcAi7G_kWqF','Db4QAspEqK9'].indexOf(w[4])>=0 ? '<span class="yu-note">與yu._.pic_宇攝協創</span>' : '';
     var badge=w[0]!=null ? '<span class="work-badge">#'+w[0]+'</span>' : '';
     var media=w[7]
       ? '<span class="work-placeholder" aria-hidden="true"><span class="work-placeholder-mark">hpps_tw<small>'
@@ -1318,7 +1320,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       +' style="animation-delay:'+((i%18)*24)+'ms"'
       +' aria-label="'+esc(w[1])+' — '+ui.view+'">'
       +'<span class="work-media">'+media+badge+'</span>'
-      +'<span class="work-body"><span class="work-title">'+esc(w[1])+'</span></span></a>';
+      +'<span class="work-body"><span class="work-title">'+esc(w[1])+'</span>'+yuNote+'</span></a>';
   }
   function workCounts(){
     var counts=[WORKS.length,0,0,0,0,0,0,0];
