@@ -1039,7 +1039,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.12" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.12">© 火鍋攝影工作室 版權所有 · v1.12</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.13" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.13">© 火鍋攝影工作室 版權所有 · v1.13</span>
   </footer>
 </main>
 
@@ -1459,6 +1459,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   }
 
   /* ---- work detail: temple / deity / gear / lens / address / dates ---- */
+  var SHOT_DATES={"Dgm-fQjBpzG": "2026-12-06", "DgpbAGSBq77": "2026-12-06", "Dgr_dRFBS8R": "2026-12-06", "DgutsJNBds_": "2026-12-06", "DgxY3CzEiQM": "2026-12-06", "DhHzKdemfXh": "2026-12-06", "DgS3bL2uvK4": "2026-11-28", "Dgfd71whP21": "2026-11-28", "Dgh7BbcGE63": "2026-11-28", "Dgkb6pxhsCu": "2026-11-28", "Dfvf5GRGVca": "2026-11-14", "DfwzL7YB_8j": "2026-11-15", "Dg0BXCyScym": "2026-11-15", "DaTuL40TqB-": "2026-04-26", "DcN4Q4Tv7-X": "2026-04-26", "DcO-MNjTnQT": "2026-04-26", "DekDIs2BOqH": "2026-04-26", "DeBundlPHAU": "2026-10-03", "DeCJrkjv8uk": "2026-10-03", "DeHQwLIvGOc": "2026-10-03", "Deec-_rBsha": "2026-10-03", "DahuS4CBszG": "2026-05-23", "DcOClr1vU7C": "2026-05-23", "Dd_nbSDvsOW": "2026-05-23", "DfzlnF-meay": "2026-05-23", "Dg2O9rjSHX4": "2026-12-12", "DXzPndpDy32": "2026-04-18", "DXzc2U2j1PR": "2026-04-18", "DX13u9Zj3BK": "2026-04-18", "Dc7-yKfxRz8": "2026-08-26", "DdOa_iDPI8t": "2026-08-26", "Df2GY2rmFZ9": "2026-11-15", "Df5yoPKGOjY": "2026-11-18", "DgMTOUDGBG4": "2026-11-20", "DcGgtbemJjs": "2026-08-12", "DcAi7G_kWqF": "2026-08-12", "Db4QAspEqK9": "2026-08-12"};
   var TEMPLE_ADDR={
     '下崙興安代天府':'雲林縣口湖鄉崙東村民生路79巷28號',
     '木柵清龍宮':'臺北市文山區新光路二段74巷20號之1',
@@ -1541,7 +1542,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
     else if(temple!=='—') intro='在'+temple+'記錄的'+cats+'作品。信仰，留在每一次快門。';
     else intro='hpps_tw 的'+cats+'作品。信仰，留在每一次快門。';
     return {temple:temple,deity:deity,addr:addr,intro:intro,
-      gear:'iPhone 16 Plus',lens:'主鏡頭',shot:w[6],pub:w[6]};
+      gear:'iPhone 16 Plus',lens:'主鏡頭',shot:SHOT_DATES[w[4]]||'—',pub:w[6]};
   }
   var wdEl=document.getElementById('workDetail');
   function openWorkDetail(code){
