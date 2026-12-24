@@ -18,6 +18,7 @@
 document.documentElement.classList.add('js');
 (function(){var h=(location.hash||'').slice(1);
 var r={home:1,works:1,services:1,about:1,contact:1};
+if(h.indexOf('work-')===0)h='work';
 var a={top:'home',upcoming:'home'};
 document.documentElement.dataset.route=r[h]?h:(a[h]||'home');
 if('scrollRestoration' in history)history.scrollRestoration='manual';})();
@@ -86,6 +87,7 @@ html.js .page{display:none}
 html.js .page.active{display:block;animation:pageIn .75s var(--ease) both}
 html.js[data-route="home"] .page[data-page="home"],
 html.js[data-route="works"] .page[data-page="works"],
+html.js[data-route="work"] .page[data-page="work"],
 html.js[data-route="services"] .page[data-page="services"],
 html.js[data-route="about"] .page[data-page="about"],
 html.js[data-route="contact"] .page[data-page="contact"]{display:block}
@@ -329,31 +331,25 @@ h2{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-size:clamp(38px,5vw,5
 
 /* work detail overlay */
 .work-card{border:0;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
-.work-detail{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;
-  background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
-.work-detail.open{display:flex}
-.work-detail-sheet{width:min(680px,100%);max-height:92dvh;overflow:auto;border-radius:30px 30px 0 0;
-  padding:14px 18px calc(26px + env(safe-area-inset-bottom,0px));background:rgba(252,252,253,.92);
-  box-shadow:0 -18px 60px rgba(17,17,17,.28);animation:sheetUp .5s var(--spring) both}
-@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
-@media(min-width:720px){.work-detail{align-items:center;padding:24px}
-  .work-detail-sheet{border-radius:30px;max-height:90dvh}}
+.work-detail-sheet{width:min(760px,100%);margin:0 auto;border-radius:30px;
+  padding:16px 18px 28px;background:rgba(252,252,253,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 24px 60px rgba(17,17,17,.14)}
 .work-detail-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .work-detail-bar .no{font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(17,17,17,.07)}
-.work-detail-close{margin-left:auto;border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;
-  background:linear-gradient(180deg,#2a2a2c,#0d0d0e);color:#fff;font-size:16px;font-weight:800;
+.work-detail-close{margin-left:auto;border:0;cursor:pointer;min-height:44px;padding:10px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#2a2a2c,#0d0d0e);color:#fff;font-size:14px;font-weight:800;font-family:inherit;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(17,17,17,.26)}
 .work-detail-img{width:100%;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
 .work-detail-img img{width:100%;height:auto;max-height:56dvh;object-fit:contain;border-radius:20px;display:block}
-.work-detail h3{font-family:"LXGW WenKai TC",serif;font-size:clamp(23px,4.6vw,30px);margin:16px 2px 6px;line-height:1.35}
-.work-detail .intro{margin:0 2px 16px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.work-detail-sheet h3{font-family:"LXGW WenKai TC",serif;font-size:clamp(23px,4.6vw,30px);margin:16px 2px 6px;line-height:1.35}
+.work-detail-sheet .intro{margin:0 2px 16px;color:var(--muted);font-size:14.5px;line-height:1.8}
 .work-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .work-field{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.66);
   border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(17,17,17,.06)}
 .work-field.wide{grid-column:span 2}
 .work-field dt{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
 .work-field dd{margin:0;font-size:15px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
-.work-detail .ig-link{display:inline-flex;margin-top:16px}
+.work-detail-sheet .ig-link{display:inline-flex;margin-top:16px}
 @media(max-width:540px){.work-fields{grid-template-columns:1fr 1fr;gap:8px}
   .work-field{padding:10px 12px}.work-field dd{font-size:13.5px}}
 
@@ -799,19 +795,23 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       </div>
       <div id="worksSentinel" aria-hidden="true" style="height:1px"></div>
     </div>
-    <div class="work-detail" id="workDetail" role="dialog" aria-modal="true" aria-label="作品詳細">
-      <div class="work-detail-sheet glass">
-        <div class="work-detail-bar"><span class="no" id="wdNo"></span>
-          <button type="button" class="work-detail-close" id="wdClose" aria-label="關閉">✕</button></div>
-        <div class="work-detail-img" id="wdImg"></div>
-        <h3 id="wdTitle"></h3>
-        <p class="intro" id="wdIntro"></p>
-        <dl class="work-fields" id="wdFields"></dl>
-        <a class="btn btn-glass glass ig-link" id="wdIg" href="#" target="_blank" rel="noopener">看 IG 原貼文 →</a>
-      </div>
-    </div>
   </section>
 
+  </div>
+
+
+  <div class="page" data-page="work" id="page-work">
+  <section id="workDetailPage" aria-label="作品詳細">
+    <div class="work-detail-sheet glass">
+      <div class="work-detail-bar"><span class="no" id="wdNo"></span>
+        <button type="button" class="work-detail-close" id="wdClose">← 返回作品集</button></div>
+      <div class="work-detail-img" id="wdImg"></div>
+      <h3 id="wdTitle" class="calli"></h3>
+      <p class="intro" id="wdIntro"></p>
+      <dl class="work-fields" id="wdFields"></dl>
+      <a class="btn btn-glass glass ig-link" id="wdIg" href="#" target="_blank" rel="noopener">看 IG 原貼文 →</a>
+    </div>
+  </section>
   </div>
 
   <div class="page" data-page="services" id="page-services">
@@ -1039,7 +1039,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.13" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.13">© 火鍋攝影工作室 版權所有 · v1.13</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.14" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.14">© 火鍋攝影工作室 版權所有 · v1.14</span>
   </footer>
 </main>
 
@@ -1069,6 +1069,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   var titles={
     home:{zh:'hpps_tw｜火鍋攝影工作室',en:'hpps_tw | Hot Pot Photography Studio'},
     works:{zh:'作品集｜hpps_tw 火鍋攝影工作室',en:'Works | hpps_tw Hot Pot Photography Studio'},
+    work:{zh:'作品詳細｜hpps_tw 火鍋攝影工作室',en:'Work | hpps_tw Hot Pot Photography Studio'},
     services:{zh:'服務項目｜hpps_tw 火鍋攝影工作室',en:'Services | hpps_tw Hot Pot Photography Studio'},
     about:{zh:'關於工作室｜hpps_tw 火鍋攝影工作室',en:'About the Studio | hpps_tw Hot Pot Photography Studio'},
     contact:{zh:'聯絡預約｜hpps_tw 火鍋攝影工作室',en:'Contact & Booking | hpps_tw Hot Pot Photography Studio'}
@@ -1094,8 +1095,10 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   var aliases={top:'home',upcoming:'home','':'home'};
   function routeFromHash(){
     var h=(location.hash||'').slice(1);
+    if(h.indexOf('work-')===0) return 'work';
     return routes[h] ? h : (aliases[h]||'home');
   }
+  var returningFromWork=false;
   function showPage(name,scroll){
     currentPage=name;
     document.documentElement.dataset.route=name;
@@ -1103,7 +1106,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       pg.classList.toggle('active', pg.getAttribute('data-page')===name);
     });
     document.querySelectorAll('.navlinks a,.tabbar a').forEach(function(a){
-      var on=a.getAttribute('href')==='#'+name;
+      var on=a.getAttribute('href')==='#'+(name==='work'?'works':name);
       a.classList.toggle('current',on);
       if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
     });
@@ -1112,7 +1115,8 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }
       catch(e){ window.scrollTo(0,0); }
     }
-    if(name==='works' && typeof showWorksCats==='function'){ showWorksCats(); }
+    if(name==='works' && typeof showWorksCats==='function' && !returningFromWork){ showWorksCats(); }
+    if(name==='work' && typeof renderWorkPage==='function'){ renderWorkPage(); }
     if(name==='about'){
       var panel=document.getElementById('aboutPanel');
       if(panel){ requestAnimationFrame(function(){ panel.classList.add('in'); }); }
@@ -1544,11 +1548,14 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
     return {temple:temple,deity:deity,addr:addr,intro:intro,
       gear:'iPhone 16 Plus',lens:'主鏡頭',shot:SHOT_DATES[w[4]]||'—',pub:w[6]};
   }
-  var wdEl=document.getElementById('workDetail');
+  function renderWorkPage(){
+    var code=(location.hash||'').slice(6);
+    openWorkDetail(code);
+  }
   function openWorkDetail(code){
     var w=null;
     for(var i=0;i<WORKS.length;i++){ if(WORKS[i][4]===code){ w=WORKS[i]; break; } }
-    if(!w||!wdEl) return;
+    if(!w) return;
     var d=workDetailData(w);
     document.getElementById('wdNo').textContent=(w[0]!=null?'#'+w[0]+' · ':'')+w[2].map(function(ci){return WORK_CATS[ci][currentLang];}).join(' / ');
     document.getElementById('wdImg').innerHTML=w[7]
@@ -1562,19 +1569,19 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       return '<div class="work-field'+(r[0]==='地址'?' wide':'')+'"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';
     }).join('');
     document.getElementById('wdIg').href='https://www.instagram.com/'+(w[5]?'reel':'p')+'/'+w[4]+'/';
-    wdEl.classList.add('open');
-    document.body.style.overflow='hidden';
+    document.title='#'+(w[0]!=null?w[0]+' ':'')+w[1]+'｜hpps_tw 火鍋攝影工作室';
   }
-  function closeWorkDetail(){ if(wdEl){ wdEl.classList.remove('open'); document.body.style.overflow=''; } }
-  if(wdEl){
-    document.getElementById('wdClose').addEventListener('click',closeWorkDetail);
-    wdEl.addEventListener('click',function(e){ if(e.target===wdEl) closeWorkDetail(); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeWorkDetail(); });
-  }
+  document.getElementById('wdClose').addEventListener('click',function(){
+    returningFromWork=true;
+    if(history.length>1){ history.back(); }
+    else{ location.hash='works'; }
+    setTimeout(function(){ returningFromWork=false; },600);
+  });
   worksGrid.addEventListener('click',function(e){
     var card=e.target.closest ? e.target.closest('.work-card') : null;
-    if(card) openWorkDetail(card.getAttribute('data-code'));
+    if(card){ location.hash='work-'+card.getAttribute('data-code'); }
   });
+  if(currentPage==='work'){ renderWorkPage(); }
 
   worksMore.addEventListener('click',loadMoreWorks);
   worksBackBtn.addEventListener('click',function(){ showWorksCats(); scrollToWorks(); });
