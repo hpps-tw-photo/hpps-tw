@@ -746,8 +746,8 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   <section id="works">
     <div class="sec-head reveal">
       <h2 data-zh="作品集" data-en="Works">作品集</h2>
-      <p data-zh="先選一格分類，點進去看作品：所有作品 141、神像／神轎 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。"
-         data-en="Pick a category tile to open its works: 141 All Works, 93 Deities &amp; Palanquins, 29 Processions, 7 Night Patrols, 6 Selected Works, 18 Short Films, 8 Animals, and 3 Landscapes. Categories may overlap, so one work can appear in more than one. Inside a category, sort by newest, oldest, or most popular. Tap a work to open the original post on IG.">先選一格分類，點進去看作品：所有作品 141、神像／神轎 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。</p>
+      <p data-zh="先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。"
+         data-en="Pick a category tile to open its works: 141 All Works, 93 Deities, 29 Processions, 7 Night Patrols, 6 Selected Works, 18 Short Films, 8 Animals, and 3 Landscapes. Categories may overlap, so one work can appear in more than one. Inside a category, sort by newest, oldest, or most popular. Tap a work to open the original post on IG.">先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。</p>
     </div>
     <div class="works-cats" id="worksCats" role="group" aria-label="作品分類"></div>
     <div id="worksList" hidden>
@@ -997,7 +997,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.09" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.09">© 火鍋攝影工作室 版權所有 · v1.09</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.10" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.10">© 火鍋攝影工作室 版權所有 · v1.10</span>
   </footer>
 </main>
 
@@ -1251,7 +1251,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   var WORK_CATS=[
     {zh:'遶境',en:'Processions'},
     {zh:'暗訪',en:'Night Patrols'},
-    {zh:'神像／神轎',en:'Deities & Palanquins'},
+    {zh:'神像',en:'Deities'},
     {zh:'風景',en:'Landscapes'},
     {zh:'動物',en:'Animals'},
     {zh:'短影音',en:'Short Films'},
@@ -1267,7 +1267,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
         view:'View on IG',count:function(n){return n+' works';},tileCount:function(n){return n+' works';},
         sortLabel:'Sort works',sort:{new:'🆕 Newest',old:'Oldest',hot:'🔥 Popular'}}
   };
-  /* tile order: 所有作品, 神像／神轎(2), 遶境(0), 暗訪(1), 精選作品集(6), 短影音(5), 動物(4), 風景(3) */
+  /* tile order: 所有作品, 神像(2), 遶境(0), 暗訪(1), 精選作品集(6), 短影音(5), 動物(4), 風景(3) */
   var TILE_ORDER=[-1,2,0,1,6,5,4,3];
   var CAT_COVERS=["DfuYV3EBJmo", "Dg5INCMpDXx", "Dgh7BbcGE63", "Dgfd71whP21", "Dgfd71whP21", "Dgr_dRFBS8R", "DZiWyiVPNoX", "DX13u9Zj3BK"];
   /* workSort persists across categories for the session; default newest first.
