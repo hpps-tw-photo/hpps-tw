@@ -326,6 +326,37 @@ h2{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-size:clamp(38px,5vw,5
   .work-placeholder-mark{padding:8px 10px;font-size:12px;letter-spacing:.08em}
   .work-placeholder-mark small{font-size:9px;letter-spacing:.18em}
 }
+
+/* work detail overlay */
+.work-card{border:0;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+.work-detail{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.work-detail.open{display:flex}
+.work-detail-sheet{width:min(680px,100%);max-height:92dvh;overflow:auto;border-radius:30px 30px 0 0;
+  padding:14px 18px calc(26px + env(safe-area-inset-bottom,0px));background:rgba(252,252,253,.92);
+  box-shadow:0 -18px 60px rgba(17,17,17,.28);animation:sheetUp .5s var(--spring) both}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:720px){.work-detail{align-items:center;padding:24px}
+  .work-detail-sheet{border-radius:30px;max-height:90dvh}}
+.work-detail-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.work-detail-bar .no{font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(17,17,17,.07)}
+.work-detail-close{margin-left:auto;border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(180deg,#2a2a2c,#0d0d0e);color:#fff;font-size:16px;font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(17,17,17,.26)}
+.work-detail-img{width:100%;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
+.work-detail-img img{width:100%;height:auto;max-height:56dvh;object-fit:contain;border-radius:20px;display:block}
+.work-detail h3{font-family:"LXGW WenKai TC",serif;font-size:clamp(23px,4.6vw,30px);margin:16px 2px 6px;line-height:1.35}
+.work-detail .intro{margin:0 2px 16px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.work-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.work-field{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.66);
+  border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(17,17,17,.06)}
+.work-field.wide{grid-column:span 2}
+.work-field dt{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.work-field dd{margin:0;font-size:15px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.work-detail .ig-link{display:inline-flex;margin-top:16px}
+@media(max-width:540px){.work-fields{grid-template-columns:1fr 1fr;gap:8px}
+  .work-field{padding:10px 12px}.work-field dd{font-size:13.5px}}
+
 /* services */
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .svc{border-radius:30px;padding:30px 26px;transition:transform .7s var(--spring)}
@@ -746,8 +777,8 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   <section id="works">
     <div class="sec-head reveal">
       <h2 data-zh="作品集" data-en="Works">作品集</h2>
-      <p data-zh="先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。"
-         data-en="Pick a category tile to open its works: 141 All Works, 93 Deities, 29 Processions, 7 Night Patrols, 6 Selected Works, 18 Short Films, 8 Animals, and 3 Landscapes. Categories may overlap, so one work can appear in more than one. Inside a category, sort by newest, oldest, or most popular. Tap a work to open the original post on IG.">先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品前往 IG 看原貼文。</p>
+      <p data-zh="先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品看詳細資料。"
+         data-en="Pick a category tile to open its works: 141 All Works, 93 Deities, 29 Processions, 7 Night Patrols, 6 Selected Works, 18 Short Films, 8 Animals, and 3 Landscapes. Categories may overlap, so one work can appear in more than one. Inside a category, sort by newest, oldest, or most popular. Tap a work for its details.">先選一格分類，點進去看作品：所有作品 141、神像 93、遶境 29、暗訪 7、精選作品集 6、短影音 18、動物 8、風景 3。分類可重疊，同一作品會同時出現在多個分類；點進去可切換新到舊、舊到新或熱門優先排序，點作品看詳細資料。</p>
     </div>
     <div class="works-cats" id="worksCats" role="group" aria-label="作品分類"></div>
     <div id="worksList" hidden>
@@ -767,6 +798,17 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
         <p id="worksProgress"></p>
       </div>
       <div id="worksSentinel" aria-hidden="true" style="height:1px"></div>
+    </div>
+    <div class="work-detail" id="workDetail" role="dialog" aria-modal="true" aria-label="作品詳細">
+      <div class="work-detail-sheet glass">
+        <div class="work-detail-bar"><span class="no" id="wdNo"></span>
+          <button type="button" class="work-detail-close" id="wdClose" aria-label="關閉">✕</button></div>
+        <div class="work-detail-img" id="wdImg"></div>
+        <h3 id="wdTitle"></h3>
+        <p class="intro" id="wdIntro"></p>
+        <dl class="work-fields" id="wdFields"></dl>
+        <a class="btn btn-glass glass ig-link" id="wdIg" href="#" target="_blank" rel="noopener">看 IG 原貼文 →</a>
+      </div>
     </div>
   </section>
 
@@ -997,7 +1039,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.10" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.10">© 火鍋攝影工作室 版權所有 · v1.10</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.11" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.11">© 火鍋攝影工作室 版權所有 · v1.11</span>
   </footer>
 </main>
 
@@ -1316,11 +1358,11 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       ? '<span class="work-placeholder" aria-hidden="true"><span class="work-placeholder-mark">hpps_tw<small>'
         +esc(WORK_CATS[w[2][0]][currentLang])+'</small></span></span>'
       : '<img src="'+IMG[w[4]]+'" loading="lazy" decoding="async" alt="'+esc(w[1])+'">';
-    return '<a class="work-card glass" href="'+url+'" target="_blank" rel="noopener"'
+    return '<button type="button" class="work-card glass" data-code="'+w[4]+'"'
       +' style="animation-delay:'+((i%18)*24)+'ms"'
       +' aria-label="'+esc(w[1])+' — '+ui.view+'">'
       +'<span class="work-media">'+media+badge+'</span>'
-      +'<span class="work-body"><span class="work-title">'+esc(w[1])+'</span>'+yuNote+'</span></a>';
+      +'<span class="work-body"><span class="work-title">'+esc(w[1])+'</span>'+yuNote+'</span></button>';
   }
   function workCounts(){
     var counts=[WORKS.length,0,0,0,0,0,0,0];
@@ -1415,6 +1457,99 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       });
     });
   }
+
+  /* ---- work detail: temple / deity / gear / lens / address / dates ---- */
+  var TEMPLE_ADDR={
+    '下崙福安舘':'雲林縣口湖鄉福安路35號',
+    '大甲鎮瀾宮':'臺中市大甲區順天路158號','大甲鎭瀾宮':'臺中市大甲區順天路158號','大甲鎭瀾宫':'臺中市大甲區順天路158號',
+    '北港朝天宮':'雲林縣北港鎮中山路178號',
+    '艋舺青山宮':'臺北市萬華區貴陽街二段218號',
+    '淡水福佑宮':'新北市淡水區中正路200號',
+    '西螺福興宮':'雲林縣西螺鎮延平路180號',
+    '新莊慈祐宮':'新北市新莊區新莊路218號',
+    '南方澳南天宮':'宜蘭縣蘇澳鎮江夏路17號',
+    '自由廣場':'臺北市中正區中山南路21號'
+  };
+  var TEMPLE_DEITY={
+    '下崙福安舘':'五府千歲','下崙福安宮':'丁府八千歲','北港朝天宮':'天上聖母',
+    '大甲鎮瀾宮':'天上聖母','大甲鎭瀾宮':'天上聖母','大甲鎭瀾宫':'天上聖母',
+    '艋舺青山宮':'青山靈安尊王','淡水福佑宮':'天上聖母','西螺福興宮':'天上聖母',
+    '金山朝天宮':'天上聖母','山邊媽祖宮':'天上聖母','大庄浩天宮':'天上聖母',
+    '豐原鎮清宮':'天上聖母','新莊慈祐宮':'天上聖母','南方澳南天宮':'天上聖母',
+    '艋舺清水巖':'清水祖師','台北代府殿':'吳府千歲','臺北代府殿':'吳府千歲',
+    '鯤鯓王先鋒官臺北代府殿':'吳府千歲','鯤鯓王先鋒官台北代府殿':'吳府千歲',
+    '嘉邑城隍廟':'城隍尊神','新莊武聖廟':'關聖帝君','木柵忠順廟':'保儀大夫'
+  };
+  var KNOWN_TEMPLES=['下崙興安代天府','下崙福安舘','下崙福安宮','下崙奉天宮','下崙中安壇',
+    '木柵清龍宮','木柵忠順廟','台南聚靈公舘','大甲鎮瀾宮','大甲鎭瀾宮','大甲鎭瀾宫','淡水福佑宮',
+    '大安媽祖文化園區','大庄浩天宮','鯤鯓王先鋒官臺北代府殿','鯤鯓王先鋒官台北代府殿','台北代府殿','臺北代府殿',
+    '山邊媽祖宮','豐原鎮清宮','西螺福興宮','艋舺青山宮','艋舺尊玄閣','艋舺龍津宮','艋舺晉德宮','艋舺清水巖',
+    '崑崙白鶴仙宮','新莊慈祐宮','新莊武聖廟','南方澳南天宮','嘉邑城隍廟','土城慈德宮','三重杏安舘',
+    '臺北下太子普願宮','台北下太子普願宮','金山朝天宮','北港朝天宮','自由廣場','動物攝影','國光儀隊','火鍋攝影工作室'];
+  var SLOGANS=['永享福安','神威遠鎮','神威赫奕','神威遠照','聖恩廣被','神恩浩蕩','福澤萬民','聖澤長存','威德廣被',
+    '萬聲通明','天眼洞明','神昭海表','神靈昭著','護國庇名','鎮海安瀾','聽辨萬聲','佛化蓬萊','威靈顯赫','暮光映城',
+    '光影入城','天光映城','永膺先鋒','仁義禔身•忠厚維家','步履鏗鏘','鏗鏘樂章','Instagram 創版一週年','歲次丙午年十月謝恩作平安'];
+  function workDetailData(w){
+    var title=w[1].trim(), temple='—', deity='—';
+    var parts=title.split('｜').map(function(x){return x.trim();});
+    if(parts.length>=2 && KNOWN_TEMPLES.indexOf(parts[0])>=0){
+      temple=parts[0];
+      var rest=parts.slice(1).join('｜');
+      deity=(SLOGANS.indexOf(rest)>=0) ? (TEMPLE_DEITY[temple]||'—') : rest;
+    }else{
+      for(var i=0;i<KNOWN_TEMPLES.length;i++){
+        if(title.indexOf(KNOWN_TEMPLES[i])>=0){ temple=KNOWN_TEMPLES[i]; break; }
+      }
+      if(temple!=='—') deity=TEMPLE_DEITY[temple]||'—';
+      if(title.indexOf('五府千歲')>=0) deity='五府千歲';
+      if(title.indexOf('天上聖母')>=0 && temple.indexOf('鎮瀾')>=0) deity='天上聖母';
+      if(title.indexOf('丁府八千歲')>=0) deity='丁府八千歲';
+      if(title.indexOf('開基三王')>=0) deity='開基三王';
+      if(temple==='動物攝影'){ temple='—'; deity='—'; }
+    }
+    if(temple==='動物攝影'){ temple='—'; }
+    var addr=TEMPLE_ADDR[temple]||'—';
+    var cats=w[2].map(function(ci){return WORK_CATS[ci].zh;}).join('、');
+    var intro;
+    if(w[0]===132) intro='下崙福安舘慶成入火，恭請恩主客神回舘鑑壇遶境。客神宮廟與路關都在這一則裡，2027/01/02 入火安座，我們下崙見。';
+    else if(temple!=='—' && deity!=='—') intro='在'+temple+'，把'+deity+'前的虔誠留下來。信仰，留在每一次快門。';
+    else if(temple!=='—') intro='在'+temple+'記錄的'+cats+'作品。信仰，留在每一次快門。';
+    else intro='hpps_tw 的'+cats+'作品。信仰，留在每一次快門。';
+    return {temple:temple,deity:deity,addr:addr,intro:intro,
+      gear:'iPhone 16 Plus',lens:'主鏡頭',shot:w[6],pub:w[6]};
+  }
+  var wdEl=document.getElementById('workDetail');
+  function openWorkDetail(code){
+    var w=null;
+    for(var i=0;i<WORKS.length;i++){ if(WORKS[i][4]===code){ w=WORKS[i]; break; } }
+    if(!w||!wdEl) return;
+    var d=workDetailData(w);
+    document.getElementById('wdNo').textContent=(w[0]!=null?'#'+w[0]+' · ':'')+w[2].map(function(ci){return WORK_CATS[ci][currentLang];}).join(' / ');
+    document.getElementById('wdImg').innerHTML=w[7]
+      ? '<span class="work-placeholder"><span class="work-placeholder-mark">hpps_tw</span></span>'
+      : '<img src="'+IMG[w[4]]+'" alt="'+esc(w[1])+'">';
+    document.getElementById('wdTitle').textContent=w[1];
+    document.getElementById('wdIntro').textContent=d.intro;
+    var rows=[['廟宇',d.temple],['神明',d.deity],['攝影器材',d.gear],['鏡頭',d.lens],
+              ['地址',d.addr],['拍攝日期',d.shot],['發布日期',d.pub]];
+    document.getElementById('wdFields').innerHTML=rows.map(function(r){
+      return '<div class="work-field'+(r[0]==='地址'?' wide':'')+'"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';
+    }).join('');
+    document.getElementById('wdIg').href='https://www.instagram.com/'+(w[5]?'reel':'p')+'/'+w[4]+'/';
+    wdEl.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeWorkDetail(){ if(wdEl){ wdEl.classList.remove('open'); document.body.style.overflow=''; } }
+  if(wdEl){
+    document.getElementById('wdClose').addEventListener('click',closeWorkDetail);
+    wdEl.addEventListener('click',function(e){ if(e.target===wdEl) closeWorkDetail(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeWorkDetail(); });
+  }
+  worksGrid.addEventListener('click',function(e){
+    var card=e.target.closest ? e.target.closest('.work-card') : null;
+    if(card) openWorkDetail(card.getAttribute('data-code'));
+  });
+
   worksMore.addEventListener('click',loadMoreWorks);
   worksBackBtn.addEventListener('click',function(){ showWorksCats(); scrollToWorks(); });
   renderWorksCats();
