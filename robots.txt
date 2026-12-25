@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hpps-tw-photo.github.io/hpps-tw/sitemap.xml
