@@ -1062,7 +1062,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
       <a href="https://www.instagram.com/hpps.tw/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://lin.ee/o1656lW" target="_blank" rel="noopener">LINE</a>
     </span>
-    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.27" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.27">© 火鍋攝影工作室 版權所有 · v1.27</span>
+    <span style="letter-spacing:.08em" data-zh="© 火鍋攝影工作室 版權所有 · v1.28" data-en="© Hot Pot Photography Studio. All rights reserved. · v1.28">© 火鍋攝影工作室 版權所有 · v1.28</span>
   </footer>
 </main>
 
@@ -1357,11 +1357,11 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
   function filteredWorks(){
     var list;
     if(workQuery){
-      var q=workQuery.replace(/^#/,'');
+      var q=workQuery.replace(/^#/,'').replace(/鎭/g,'鎮').replace(/宫/g,'宮');
       list=WORKS.filter(function(w){
         var d=workDetailData(w);
-        return w[1].indexOf(q)>=0 || d.temple.indexOf(q)>=0 || d.deity.indexOf(q)>=0
-          || String(w[0])===q;
+        var hay=(w[1]+d.temple+d.deity).replace(/鎭/g,'鎮').replace(/宫/g,'宮');
+        return hay.indexOf(q)>=0 || String(w[0])===q;
       });
     }else{
       list=(workFilter<0 ? WORKS.slice()
@@ -1455,7 +1455,7 @@ footer a{padding:10px 6px;font-weight:700;color:#333}
     if(!el) return;
     var counts={};
     WORKS.forEach(function(w){
-      var t=workDetailData(w).temple;
+      var t=workDetailData(w).temple.replace(/鎭/g,'鎮').replace(/宫/g,'宮');
       if(t && t!=='—') counts[t]=(counts[t]||0)+1;
     });
     var names=Object.keys(counts).filter(function(t){return counts[t]>=3;})
